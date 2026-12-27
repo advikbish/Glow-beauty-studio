@@ -1,0 +1,6 @@
+{
+  "name": "Glow beauty studio",
+  "description": "A modern beauty studio in Kaithal, Haryana offering curated skincare products, makeup essentials, daily routines, and beauty tips.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

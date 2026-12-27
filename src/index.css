@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-rose-brand: #be3d68;
+  --color-rose-brand-dark: #a02f55;
+  --color-rose-blush: #fceef3;
+  --color-rose-petal: #f6e1e8;
+  --color-rose-soft: #f4c6d7;
+  --color-ink: #2a1a22;
+  --color-ink-muted: #664f5a;
+  --color-canvas: #fffafc;
+  --color-line: #ecdbe2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-rose-brand);
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth animated underline for navigation links */
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--color-rose-brand);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-underline:hover::after,
+.nav-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Subtle slow background drift for hero */
+@keyframes heroDrift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-0.8%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.hero-drift {
+  animation: heroDrift 18s ease-in-out infinite;
+}
+
+/* Smooth page enter */
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-fade {
+  animation: pageFade 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Hero text enter */
+@keyframes heroUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter-1 {
+  animation: heroUp 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-enter-2 {
+  animation: heroUp 520ms 90ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-enter-3 {
+  animation: heroUp 560ms 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth floating motion for Hero cards & logo medallion */
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes heroFloatAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(0deg);
+  }
+}
+
+@keyframes heroOrbDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) scale(1.08);
+  }
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes heroProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes heroBgPan {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroCaptionIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-float {
+  animation: heroFloat 4.8s ease-in-out infinite;
+}
+
+.hero-float-alt {
+  animation: heroFloatAlt 5.6s ease-in-out infinite;
+}
+
+.hero-orb {
+  animation: heroOrbDrift 12s ease-in-out infinite;
+}
+
+.hero-orb-delayed {
+  animation: heroOrbDrift 15s 2s ease-in-out infinite reverse;
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 1s ease-out forwards;
+}
+
+.hero-bg-pan {
+  animation: heroBgPan 12s ease-in-out infinite;
+}
+
+.hero-caption-in {
+  animation: heroCaptionIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes iconPulseSoft {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes iconGlowRing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(37, 211, 102, 0);
+  }
+}
+
+@keyframes iconGlowBlue {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 158, 217, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(34, 158, 217, 0);
+  }
+}
+
+.icon-animate-wa {
+  animation: iconGlowRing 2.6s ease-in-out infinite;
+}
+
+.icon-animate-tg {
+  animation: iconGlowBlue 2.6s 0.8s ease-in-out infinite;
+}
+
+.icon-bob {
+  animation: iconPulseSoft 2.8s ease-in-out infinite;
+}
+
+.hero-progress-bar {
+  transform-origin: left center;
+  animation: heroProgress 1000ms linear forwards;
+}
+
+/* Respect reduce motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero-drift,
+  .page-fade,
+  .hero-enter-1,
+  .hero-enter-2,
+  .hero-enter-3,
+  .hero-float,
+  .hero-float-alt,
+  .hero-orb,
+  .hero-orb-delayed,
+  .hero-ken-burns,
+  .hero-bg-pan,
+  .hero-caption-in,
+  .hero-progress-bar,
+  .icon-animate-wa,
+  .icon-animate-tg,
+  .icon-bob {
+    animation: none !important;
+  }
+
+  .nav-underline::after {
+    transition: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
